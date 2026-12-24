@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#8F1D2C" />
+    <title>Feliz Navidad, Familia ♥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Fondo mesh gradient rosado y blanco con movimiento fluido -->
+    <div class="rose-mesh" aria-hidden="true">
+      <div class="rose-mesh__orb rose-mesh__orb--1"></div>
+      <div class="rose-mesh__orb rose-mesh__orb--2"></div>
+      <div class="rose-mesh__orb rose-mesh__orb--3"></div>
+      <div class="rose-mesh__orb rose-mesh__orb--4"></div>
+    </div>
+
+    <!-- Lienzo liviano para brillos dorados y confeti -->
+    <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- PANTALLA 1: Sobre / Regalo interactivo para abrir -->
+    <section id="intro-screen" class="intro-screen" aria-label="Abrir sorpresa de Navidad">
+      <div class="intro-card">
+        <span class="intro-eyebrow">24 · 25 de Diciembre</span>
+        <div class="gift-box-wrap" aria-hidden="true">
+          <div class="gift-lid">
+            <div class="gift-bow"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+          </div>
+        </div>
+        <h1 class="intro-title">¡Feliz Navidad,<br /><em>Mamá y Papá</em>!</h1>
+        <p class="intro-sub">Les preparamos una pequeña sorpresa con todo nuestro cariño. Toquen el botón para abrirla.</p>
+        <button id="open-gift-btn" class="btn-gold btn-pulse" type="button">
+          Abrir sorpresa
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="main-content" hidden>
+      <!-- Hero cálido y alegre -->
+      <header class="hero">
+        <span class="pill-festive">De sus hijos · Navidad 2026</span>
+        <h1 class="hero-title">Gracias por tanto,<br /><em>Mamá y Papá</em></h1>
+        <p class="hero-lead">
+          Hoy queremos celebrar nuestras risas, los buenos momentos y tenernos siempre.
+          Esta página la hicimos pensando en ustedes.
+        </p>
+        <a href="#galeria" class="btn-primary-soft">Ver nuestras fotos ↓</a>
+      </header>
+
+      <!-- Carta cortita de corazón para toda la familia -->
+      <section class="section reveal">
+        <article class="letter-card">
+          <div class="letter-stamp" aria-hidden="true">❤</div>
+          <h2 class="section-title">Un mensajito para ustedes</h2>
+          <p class="letter-text">
+            Puede que este año haya pasado volando y quizás no fue de los mejores, pero tuve que aplicar
+            lo que aprendí en la U para traer unos billetitos y, junto con la Flo, no queríamos que se
+            quedaran sin recibir algo especial de nosotros esta Navidad.
+          </p>
+          <p class="letter-text">
+            Esto es para recordar los momentos bonitos pese a todas las adversidades que pasamos.
+            Gracias a cada uno por estar siempre, con sus formas diferentes de hacerse presentes:
+            por los asados, por las risas y por el apoyo que nos dieron; quizás no siempre fue en palabras,
+            pero lo sentimos y lo apreciamos muchísimo.
+          </p>
+          <p class="letter-sign">— ¡Feliz Navidad! Con todo nuestro cariño, Julián y la Flo ♥</p>
+          <p class="letter-pd">
+            <strong>Nota importante:</strong> Ambos aportamos para esto… no vamos a decir quién puso más,
+            ¿pa' qué vamos a tirar al agua a la Flo? 😂
+          </p>
+        </article>
+      </section>
+
+      <!-- Galería 3D Coverflow interactivo (desliza con el dedo o toca) -->
+      <section id="galeria" class="section reveal" aria-labelledby="galeria-title">
+        <div class="section-head">
+          <span class="section-eyebrow">Nuestros momentos</span>
+          <h2 id="galeria-title" class="section-title">Fotos de todos nosotros</h2>
+          <p class="section-sub">Desliza con el dedo o toca una foto para acercarla.</p>
+        </div>
+        <div class="coverflow-wrap">
+          <div id="coverflow-stage" class="coverflow-stage" aria-label="Carrusel de fotos"></div>
+          <div class="coverflow-nav">
+            <button id="cf-prev" class="cf-arrow" type="button" aria-label="Foto anterior">‹</button>
+            <div id="cf-dots" class="cf-dots" role="tablist" aria-label="Indicador de fotos"></div>
+            <button id="cf-next" class="cf-arrow" type="button" aria-label="Foto siguiente">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZONA SECRETA PARA MAMÁ -->
+      <section id="secreto-mama" class="section reveal" aria-labelledby="secret-title">
+        <div class="secret-gate">
+          <span class="secret-eyebrow">Psst... solo para una persona</span>
+          <h2 id="secret-title" class="secret-title">¿Mamá, eres tú?</h2>
+          <p class="secret-sub">
+            Si de verdad eres nuestra mamá (y no el papá sapeando 👀), aprieta este botón:
+          </p>
+          <button id="mom-secret-btn" class="btn-secret" type="button">
+            Sí, soy tu mamá ♥
+          </button>
+          <p id="mom-peek-hint" class="secret-hint" hidden>
+            ¡Mira abajo a la esquina derecha! Salió un papelito dorado para ti 👇✨
+          </p>
+        </div>
+      </section>
+
+      <!-- CUPÓN DORADO INTERACTIVO (se despliega al tocar el papelito dorado de la esquina) -->
+      <section id="cupon" class="section coupon-reveal" aria-labelledby="cupon-title" hidden>
+        <div class="section-head">
+          <span class="section-eyebrow">Sorpresa secreta para ti</span>
+          <h2 id="cupon-title" class="section-title">Tu Cupón Dorado, Mamá</h2>
+          <p class="section-sub">Te mereces un gustito pensado solo para ti. Elige el que más te haga feliz:</p>
+        </div>
+
+        <div class="coupon-shell">
+          <div class="coupon-card">
+            <div class="coupon-shine" aria-hidden="true"></div>
+            <div class="coupon-head">
+              <span class="coupon-badge">★ VALE DORADO · NAVIDAD ★</span>
+              <span class="coupon-id">Sin fecha de vencimiento</span>
+            </div>
+            <h3 class="coupon-title">Válido por 1 gustito especial para Mamá</h3>
+            <p class="coupon-note">Toca la opción que más te guste:</p>
+
+            <div class="options-list" role="radiogroup" aria-label="Opciones de regalo">
+              <button class="option-card" type="button" data-option="tatuaje" role="radio" aria-checked="false">
+                <span class="option-icon" aria-hidden="true">✨</span>
+                <span class="option-body">
+                  <strong>Tatuaje en el hombro</strong>
+                  <small>Platita para ese tatuaje que siempre piensas pero nunca te animas.</small>
+                </span>
+                <span class="option-check" aria-hidden="true">✓</span>
+              </button>
+
+              <button class="option-card" type="button" data-option="cejas" role="radio" aria-checked="false">
+                <span class="option-icon" aria-hidden="true">💫</span>
+                <span class="option-body">
+                  <strong>Cejas microblading</strong>
+                  <small>Aporte conversable para quedar regia.</small>
+                </span>
+                <span class="option-check" aria-hidden="true">✓</span>
+              </button>
+
+              <button class="option-card" type="button" data-option="otro" role="radio" aria-checked="false">
+                <span class="option-icon" aria-hidden="true">🎁</span>
+                <span class="option-body">
+                  <strong>Otro gustito</strong>
+                  <small>Comida rica, peluquería o uñas… ¡pero sin pasarse!</small>
+                </span>
+                <span class="option-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+
+            <button id="redeem-btn" class="btn-gold btn-full" type="button" disabled>
+              Elige una opción arriba
+            </button>
+          </div>
+        </div>
+
+        <!-- Escena épica: Caja fuerte abriéndose y sacando el Cupón Activado -->
+        <div id="vault-stage" class="vault-stage" hidden>
+          <div id="vault-box" class="vault-box">
+            <!-- Interior iluminado de la caja fuerte: Tarjeta Perrito estilo Piolín -->
+            <div class="vault-interior">
+              <div class="vault-glow" aria-hidden="true"></div>
+              <div id="vault-ticket" class="vault-ticket piolin-card">
+                <div class="vault-ticket__shine" aria-hidden="true"></div>
+                <span class="piolin-sparkles" aria-hidden="true">🌹 ✨ 💖 ✨ 🌹</span>
+                <p class="piolin-wordart">¡FELICITACIONES!</p>
+                <div class="piolin-puppy-wrap">
+                  <img class="piolin-puppy" src="./fotos/perrito.jpg" alt="Perrito felicitándote" />
+                  <span class="piolin-heart piolin-heart--1" aria-hidden="true">❤️</span>
+                  <span class="piolin-heart piolin-heart--2" aria-hidden="true">🌹</span>
+                  <span class="piolin-heart piolin-heart--3" aria-hidden="true">✨</span>
+                </div>
+                <p class="piolin-blessing">
+                  Que tengas una hermosa Navidad… ¡Que Dios te bendiga, te cuide y disfrutes tu regalito! 💖
+                </p>
+                <span class="vault-ticket__stamp">★ CUPÓN ACTIVADO ★</span>
+                <h3 id="redeem-title" class="vault-ticket__title"></h3>
+                <p class="vault-ticket__sub">
+                  <strong>Muéstrale esta pantalla a tus hijos para cobrarlo 😉</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- Puerta 3D de la caja fuerte con rueda giratoria y cuenta regresiva de 10s -->
+            <div class="vault-door" aria-hidden="true">
+              <div class="vault-led"></div>
+              <div id="vault-countdown" class="vault-countdown" hidden>10</div>
+              <div class="vault-wheel">
+                <span class="vault-spoke vault-spoke--1"></span>
+                <span class="vault-spoke vault-spoke--2"></span>
+                <span class="vault-spoke vault-spoke--3"></span>
+                <span class="vault-hub"></span>
+              </div>
+              <span id="vault-status-txt" class="vault-status-txt">PREPARANDO BÓVEDA...</span>
+            </div>
+          </div>
+
+          <p id="vault-tease" class="vault-tease" hidden></p>
+
+          <button id="change-choice-btn" class="btn-link" type="button" hidden>
+            ¿Quiero cambiar mi elección?
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p class="footer-heart" aria-hidden="true">♥</p>
+        <p class="footer-msg">Hecho con amor por Julián y la Flo</p>
+        <p class="footer-year">Feliz Navidad 2026</p>
+      </footer>
+    </main>
+
+    <!-- Papelito dorado que se asoma desde la esquina inferior derecha -->
+    <button id="golden-peek-tab" class="golden-peek-tab" type="button" hidden aria-label="Apriétame Mamá, abrir cupón dorado">
+      <span class="golden-peek-tab__shine" aria-hidden="true"></span>
+      <span class="golden-peek-tab__star" aria-hidden="true">✦</span>
+      <span class="golden-peek-tab__txt">Apriétame, Mamá</span>
+    </button>
+
+    <!-- Visor de foto en pantalla completa -->
+    <dialog id="photo-dialog" class="photo-dialog" aria-label="Foto en grande">
+      <div class="photo-dialog__inner">
+        <button id="photo-close-btn" class="photo-close" type="button" aria-label="Cerrar foto">✕</button>
+        <div id="photo-dialog-media" class="photo-dialog__media"></div>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
