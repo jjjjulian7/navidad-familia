@@ -593,8 +593,11 @@ p { text-wrap: pretty; margin: 0; }
 
 .cf-dots {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  max-width: 220px;
+  gap: 6px;
 }
 
 .cf-dot {

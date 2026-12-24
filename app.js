@@ -5,12 +5,22 @@
 const WHATSAPP_NUMBER = '56900000000';
 
 const PHOTOS = [
-  { src: './fotos/foto1.jpg', emoji: '👨‍👩‍👧‍👦', bg: 'linear-gradient(145deg, #D9467A, #F472B6)' },
-  { src: './fotos/foto2.jpg', emoji: '😊', bg: 'linear-gradient(145deg, #9D174D, #EC4899)' },
-  { src: './fotos/foto3.jpg', emoji: '✨', bg: 'linear-gradient(145deg, #BE185D, #F9A8D4)' },
-  { src: './fotos/foto4.jpg', emoji: '❤️', bg: 'linear-gradient(145deg, #8F1D2C, #E11D48)' },
-  { src: './fotos/foto5.jpg', emoji: '🎄', bg: 'linear-gradient(145deg, #C0266A, #F472B6)' },
-  { src: './fotos/foto6.jpg', emoji: '🌟', bg: 'linear-gradient(145deg, #B87B1E, #F472B6)' }
+  { src: './fotos/web/foto-01.webp', emoji: '❤️', bg: 'linear-gradient(145deg, #D9467A, #F472B6)' },
+  { src: './fotos/web/foto-02.webp', emoji: '✨', bg: 'linear-gradient(145deg, #9D174D, #EC4899)' },
+  { src: './fotos/web/foto-03.webp', emoji: '🎄', bg: 'linear-gradient(145deg, #BE185D, #F9A8D4)' },
+  { src: './fotos/web/foto-04.webp', emoji: '🌟', bg: 'linear-gradient(145deg, #8F1D2C, #E11D48)' },
+  { src: './fotos/web/foto-05.webp', emoji: '❤️', bg: 'linear-gradient(145deg, #C0266A, #F472B6)' },
+  { src: './fotos/web/foto-06.webp', emoji: '✨', bg: 'linear-gradient(145deg, #B87B1E, #F472B6)' },
+  { src: './fotos/web/foto-07.webp', emoji: '🎄', bg: 'linear-gradient(145deg, #D9467A, #F472B6)' },
+  { src: './fotos/web/foto-08.webp', emoji: '🌟', bg: 'linear-gradient(145deg, #9D174D, #EC4899)' },
+  { src: './fotos/web/foto-09.webp', emoji: '❤️', bg: 'linear-gradient(145deg, #BE185D, #F9A8D4)' },
+  { src: './fotos/web/foto-10.webp', emoji: '✨', bg: 'linear-gradient(145deg, #8F1D2C, #E11D48)' },
+  { src: './fotos/web/foto-11.webp', emoji: '🎄', bg: 'linear-gradient(145deg, #C0266A, #F472B6)' },
+  { src: './fotos/web/foto-12.webp', emoji: '🌟', bg: 'linear-gradient(145deg, #B87B1E, #F472B6)' },
+  { src: './fotos/web/foto-13.webp', emoji: '❤️', bg: 'linear-gradient(145deg, #D9467A, #F472B6)' },
+  { src: './fotos/web/foto-14.webp', emoji: '✨', bg: 'linear-gradient(145deg, #9D174D, #EC4899)' },
+  { src: './fotos/web/foto-15.webp', emoji: '🎄', bg: 'linear-gradient(145deg, #BE185D, #F9A8D4)' },
+  { src: './fotos/web/foto-16.webp', emoji: '🌟', bg: 'linear-gradient(145deg, #8F1D2C, #E11D48)' }
 ];
 
 const OPTION_LABELS = {
